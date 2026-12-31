@@ -208,6 +208,8 @@ def run(
 
 **Returns:** the conversation formatted per `output_type`.
 
+**Raises:** `ValueError` when `task` is `None`, empty or only whitespace. No agent is called.
+
 ```python
 result = chat.run("Should we adopt AI for medical diagnosis?")
 ```
