@@ -121,7 +121,7 @@ The router always returns its closest agent, however low the score. If some task
 ## Tips
 
 - **Write distinct descriptions.** Agents with similar descriptions and prompts get similar embeddings, and the router will mix them up.
-- **Expect retries.** `add_agent()` and `find_best_agent()` retry up to three times with a 4 to 10 second backoff. When every attempt fails, they raise `tenacity.RetryError`.
+- **Expect retries.** `add_agent()` and `find_best_agent()` try up to three times, with a 4 to 10 second backoff, after a timeout, connection error, rate limit or unavailable service. They then raise the provider's own error. Any other error, such as a wrong API key, is raised at once.
 - **Embed once.** Adding agents is the slow part, one embedding call each. Build the router once and reuse it for every task.
 - **Want an LLM to choose instead?** [MultiAgentRouter](/api/multi-agent-router) asks a model to pick the agent and runs it for you.
 

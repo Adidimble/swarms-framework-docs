@@ -59,7 +59,7 @@ def add_agent(self, agent: AgentType) -> None
 - `agent` (AgentType): The agent to add. Must have `name`, `description`, and `system_prompt` attributes.
 
 **Raises:**
-- `tenacity.RetryError`: The call is retried up to 3 times with exponential backoff (4 to 10 seconds). If every attempt fails, tenacity raises `RetryError` wrapping the last error.
+- The embedding provider's own error, such as `litellm.AuthenticationError` for a wrong API key. Timeouts, connection errors, rate limits and an unavailable service are tried up to 3 times in total, with exponential backoff (4 to 10 seconds), before the last error is raised. Any other error is raised at once.
 
 ---
 
@@ -89,7 +89,7 @@ def find_best_agent(self, task: str, *args, **kwargs) -> Optional[AgentType]
 
 **Returns:** The best matching agent if found, `None` when the router has no agents.
 
-Like `add_agent()`, this call is retried up to 3 times and raises `tenacity.RetryError` if every attempt fails.
+**Raises:** The embedding provider's own error, with the same retries as `add_agent()`.
 
 ---
 
